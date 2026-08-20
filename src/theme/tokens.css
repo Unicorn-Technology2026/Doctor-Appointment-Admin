@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens ported 1:1 from the DocBook mobile app
+ * (theme/Colors.ts, FontSizes.ts, Radius.ts, Spacing.ts, Shadows.ts).
+ * Keep this file in sync if the mobile theme ever changes.
+ */
+:root {
+  /* Colors — theme/Colors.ts */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-secondary: #38bdf8;
+  --color-background: #f8fafc;
+  --color-card: #ffffff;
+  --color-text: #1e293b;
+  --color-subtext: #64748b;
+  --color-border: #e2e8f0;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-input-bg: #ffffff;
+  --color-shadow: #000000;
+
+  /* Tints used for badges / icon chips, derived from the palette above */
+  --color-primary-tint: #eaf1ff;
+  --color-secondary-tint: #e6f8ff;
+  --color-success-tint: #eafcf1;
+  --color-warning-tint: #fef6e7;
+  --color-danger-tint: #fdecec;
+
+  /* Font sizes — theme/FontSizes.ts */
+  --font-xs: 12px;
+  --font-sm: 14px;
+  --font-md: 16px;
+  --font-lg: 18px;
+  --font-xl: 22px;
+  --font-xxl: 28px;
+  --font-title: 34px;
+  --font-heading: 40px;
+
+  /* Radius — theme/Radius.ts */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-round: 999px;
+
+  /* Spacing — theme/Spacing.ts */
+  --space-xs: 5px;
+  --space-sm: 10px;
+  --space-md: 15px;
+  --space-lg: 20px;
+  --space-xl: 30px;
+  --space-xxl: 40px;
+
+  /* Shadows — theme/Shadows.ts (card shadow) */
+  --shadow-card: 0 3px 5px rgba(0, 0, 0, 0.15);
+
+  --sidebar-width: 264px;
+  --sidebar-width-collapsed: 84px;
+  --header-height: 72px;
+}
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-background: var(--color-background);
+  --color-card: var(--color-card);
+  --color-text: var(--color-text);
+  --color-subtext: var(--color-subtext);
+  --color-border: var(--color-border);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-round);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Consistent focus ring across the app, keyboard users included */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
